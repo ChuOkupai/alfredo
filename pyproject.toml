@@ -1,0 +1,71 @@
+[project]
+name = "alfredo"
+version = "0.2.0"
+description = "Alfredo: local encrypted AI second brain (SQLCipher, sqlite-vec, MCP)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "Adrien Soursou" }]
+keywords = [
+    "second-brain",
+    "memory",
+    "mcp",
+    "model-context-protocol",
+    "sqlcipher",
+    "encryption",
+    "embeddings",
+    "sqlite-vec",
+    "ai-agents",
+    "personal-knowledge-management",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "sqlcipher3>=0.5.4",
+    "sqlite-vec>=0.1.6",
+    "keyring>=25.5.0",
+    "fastmcp>=4.2.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "pydantic>=2.10.0",
+    "numpy>=2.0.0",
+    "httpx>=0.28.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ChuOkupai/alfredo"
+Issues = "https://github.com/ChuOkupai/alfredo/issues"
+Changelog = "https://github.com/ChuOkupai/alfredo/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.28.0",
+]
+
+[project.scripts]
+alfredo = "alfredo.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alfredo"]

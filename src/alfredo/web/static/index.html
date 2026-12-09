@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfredo Studio | Encrypted Second Brain</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img class="brand-logo" src="/logo.svg" alt="Alfredo logo" width="32" height="32" />
+        <div>
+          <div class="brand-title">Alfredo</div>
+          <div class="brand-sub">Encrypted Second Brain</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-btn active" data-view="overview"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button>
+        <button class="nav-btn" data-view="explorer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Facts &amp; Search</span></button>
+        <button class="nav-btn" data-view="graph"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Entity Graph</span></button>
+        <button class="nav-btn" data-view="timeline"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14h3M8 17.5h6"/></svg><span>Journal Timeline</span></button>
+        <button class="nav-btn" data-view="audit"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Agent Audit Log</span></button>
+      </nav>
+
+      <div class="sidebar-meta" id="sidebarMeta"></div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="newFactBtn">+ New Fact</button>
+        <button class="btn" id="backupBtn">Encrypted Snapshot</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" title="Toggle navigation menu" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+          <input type="search" id="searchInput" aria-label="Search memory" placeholder="Hybrid search (FTS5 + vectors + ACT-R)… (⌘K)" />
+        </div>
+        <div class="topbar-right">
+          <div class="explorer-filters hidden" id="explorerFilters">
+            <select id="circleFilter" class="select" aria-label="Filter by circle"></select>
+            <select id="sensFilter" class="select" aria-label="Filter by sensitivity">
+              <option value="all">All sensitivities</option>
+              <option value="public">public</option>
+              <option value="private">private</option>
+              <option value="sensitive">sensitive</option>
+              <option value="secret">secret</option>
+            </select>
+            <label class="check-label">
+              <input type="checkbox" id="histToggle" />
+              <span>History</span>
+            </label>
+          </div>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle color theme">◐</button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <div class="empty">Loading encrypted memory…</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Editor Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Inspector drawer">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Fact Editor</strong>
+      <button class="icon-btn" id="closeDrawer" title="Close drawer" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

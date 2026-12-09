@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Alfredo, graph bow tie, monochrome</title>
+  <g stroke="#0f172a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M40 66 V190 L110 148 M40 66 L110 108 M40 66 L86 128 L40 190 M86 128 H110"/>
+    <path d="M216 66 V190 L146 148 M216 66 L146 108 M216 66 L170 128 L216 190 M170 128 H146"/>
+  </g>
+  <g fill="#0f172a">
+    <circle cx="40" cy="66" r="24"/>
+    <circle cx="40" cy="190" r="24"/>
+    <circle cx="86" cy="128" r="16"/>
+    <circle cx="216" cy="66" r="24"/>
+    <circle cx="216" cy="190" r="24"/>
+    <circle cx="170" cy="128" r="16"/>
+  </g>
+  <rect x="102" y="98" width="52" height="60" rx="18" fill="#0f172a"/>
+</svg>

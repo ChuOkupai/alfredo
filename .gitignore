@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Personal memory data MUST NEVER be committed to Git
+*.db
+*.db-wal
+*.db-shm
+.alfredo/
+media/
+backups/
+*.json.bak
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local agent state and private PII denylist (never commit)
+.claude/
+.pii-denylist

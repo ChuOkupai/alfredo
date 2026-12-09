@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Alfredo, graph bow tie (small sizes)</title>
+  <g stroke="#0ea5e9" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M40 66 V190 L110 146 M40 66 L110 110"/>
+    <path d="M216 66 V190 L146 146 M216 66 L146 110"/>
+  </g>
+  <g fill="#0ea5e9">
+    <circle cx="40" cy="66" r="30"/>
+    <circle cx="40" cy="190" r="30"/>
+    <circle cx="216" cy="66" r="30"/>
+    <circle cx="216" cy="190" r="30"/>
+  </g>
+  <rect x="98" y="94" width="60" height="68" rx="20" fill="#0ea5e9"/>
+</svg>

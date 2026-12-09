@@ -1,0 +1,2513 @@
+# Alfredo demo dataset: a fictitious persona for `alfredo demo init`.
+#
+# Every person, company, place and project below is invented. Any resemblance to real
+# people, organizations or places is coincidental. Dates are fixed so the demo is
+# reproducible: the story runs from August to late November 2026.
+#
+# Schema (all seeded through MemoryService, never raw SQL):
+#   [[entities]]  key, name, type, circles, sensitivity, summary
+#   [[relations]] from, to, type, context, circles, sensitivity, valid_from
+#   [[episodes]]  key, date, title, content, mood (1-5), energy (1-5), circle, sensitivity, tags,
+#                 agent (simulated source agent; default lmstudio)
+#   [[facts]]     key, title, content, category, circle, sensitivity, entity, valid_from,
+#                 core, episode, supersedes (key of the fact this one replaces), agent
+#                 (simulated source agent; default derived from the circle)
+#   [[audit]]     simulated agent activity: timestamp, agent, profile, action, target_type,
+#                 circle, sensitivity, approved_hitl, hitl ("approved" | "denied"), summary
+
+[persona]
+user_name = "Alex Morgan"
+conversation_lang = "en"
+storage_lang = "en"
+tagline = "Product designer in Port Velmar, a fictional coastal city."
+
+# ----------------------------------------------------------------------------
+# Entities
+# ----------------------------------------------------------------------------
+
+[[entities]]
+key = "alex"
+name = "Alex Morgan"
+type = "person"
+circles = ["identity", "personal"]
+sensitivity = "private"
+summary = "Product designer living in Port Velmar. The owner of this memory."
+
+[[entities]]
+key = "port_velmar"
+name = "Port Velmar"
+type = "place"
+circles = ["identity", "personal"]
+sensitivity = "public"
+summary = "Coastal city with ferries, trams and a long seawall. Alex's home since 2021."
+
+[[entities]]
+key = "fennick"
+name = "Fennick Digital"
+type = "org"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Design and development agency in Port Velmar. Alex's employer from 2022 to August 2026."
+
+[[entities]]
+key = "kestrelworks"
+name = "Kestrelworks"
+type = "org"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Urban mobility startup (about 40 people) building the Tidepath transit app. Alex's employer since September 2026."
+
+[[entities]]
+key = "tidepath"
+name = "Tidepath"
+type = "project"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Kestrelworks' trip planner combining Port Velmar ferries, trams and shared bikes. Version 3 ships in January 2027."
+
+[[entities]]
+key = "ballast"
+name = "Ballast Design System"
+type = "project"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Kestrelworks' design system (tokens, components, docs). Alex leads it."
+
+[[entities]]
+key = "lantern"
+name = "Lantern Library App"
+type = "project"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Library app Alex designed at Fennick Digital for the Port Velmar Library Network. Shipped in 2025."
+
+[[entities]]
+key = "velmar_library"
+name = "Port Velmar Library Network"
+type = "org"
+circles = ["pro"]
+sensitivity = "public"
+summary = "The city's public library network, a former Fennick Digital client."
+
+[[entities]]
+key = "transit_authority"
+name = "Velmar Transit Authority"
+type = "org"
+circles = ["pro"]
+sensitivity = "public"
+summary = "City transit operator. Data partner for Tidepath."
+
+[[entities]]
+key = "priya"
+name = "Priya Vance"
+type = "person"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Head of Product at Kestrelworks and Alex's manager. Direct, data-driven, protective of focus time."
+
+[[entities]]
+key = "jonah"
+name = "Jonah Reyes"
+type = "person"
+circles = ["pro", "friends", "hobbies"]
+sensitivity = "private"
+summary = "Senior mobile engineer at Kestrelworks. Also Alex's bouldering partner at Granite Hollow."
+
+[[entities]]
+key = "theo"
+name = "Theo Lindqvist"
+type = "person"
+circles = ["pro"]
+sensitivity = "private"
+summary = "UX researcher at Kestrelworks. Runs the Tidepath rider interviews."
+
+[[entities]]
+key = "samira"
+name = "Samira Oduya"
+type = "person"
+circles = ["pro"]
+sensitivity = "private"
+summary = "Co-founder and CEO of Kestrelworks."
+
+[[entities]]
+key = "mira"
+name = "Mira Castell"
+type = "person"
+circles = ["pro", "contacts"]
+sensitivity = "private"
+summary = "Design director at Fennick Digital. Alex's former manager and still a mentor."
+
+[[entities]]
+key = "felix"
+name = "Felix Arden"
+type = "person"
+circles = ["contacts", "pro"]
+sensitivity = "private"
+summary = "Recruiter at Harrow Talent who introduced Alex to Kestrelworks."
+
+[[entities]]
+key = "harrow"
+name = "Harrow Talent"
+type = "org"
+circles = ["contacts"]
+sensitivity = "private"
+summary = "Small recruiting firm specialized in design roles."
+
+[[entities]]
+key = "dana"
+name = "Dana Whitlock"
+type = "person"
+circles = ["friends", "pro"]
+sensitivity = "private"
+summary = "Freelance illustrator and friend from art school. Drew the Tidepath onboarding illustrations."
+
+[[entities]]
+key = "lena"
+name = "Lena Brook"
+type = "person"
+circles = ["friends"]
+sensitivity = "private"
+summary = "Alex's best friend since university. Marine biologist at the Port Velmar aquarium."
+
+[[entities]]
+key = "ruben"
+name = "Ruben Holt"
+type = "person"
+circles = ["friends"]
+sensitivity = "private"
+summary = "Lena's partner. Chef at Saltmarsh Cafe."
+
+[[entities]]
+key = "omar"
+name = "Omar Saleh"
+type = "person"
+circles = ["friends", "hobbies"]
+sensitivity = "private"
+summary = "Friend from the climbing club. Sets the boulder problems at Granite Hollow."
+
+[[entities]]
+key = "ines"
+name = "Ines Varga"
+type = "person"
+circles = ["friends", "hobbies"]
+sensitivity = "private"
+summary = "Friend who hosts the Margins Book Club. Translator."
+
+[[entities]]
+key = "ruth"
+name = "Ruth Morgan"
+type = "person"
+circles = ["family"]
+sensitivity = "private"
+summary = "Alex's mother. Retired school librarian in Eastmere."
+
+[[entities]]
+key = "david"
+name = "David Morgan"
+type = "person"
+circles = ["family"]
+sensitivity = "private"
+summary = "Alex's father. Boat carpenter in Eastmere, semi-retired."
+
+[[entities]]
+key = "sam"
+name = "Sam Morgan"
+type = "person"
+circles = ["family", "friends"]
+sensitivity = "private"
+summary = "Alex's younger brother (23). Urban planning student, interning in Port Velmar this autumn."
+
+[[entities]]
+key = "elsie"
+name = "Elsie Morgan"
+type = "person"
+circles = ["family"]
+sensitivity = "private"
+summary = "Alex's grandmother, 88. Lives in Eastmere, famous for her plum cake."
+
+[[entities]]
+key = "eastmere"
+name = "Eastmere"
+type = "place"
+circles = ["family"]
+sensitivity = "public"
+summary = "Small harbor town two hours north by train. Alex's hometown."
+
+[[entities]]
+key = "old_quay"
+name = "Old Quay apartment"
+type = "place"
+circles = ["personal"]
+sensitivity = "private"
+summary = "Alex's former one-bedroom flat in the Old Quay district (2021 to October 2026)."
+
+[[entities]]
+key = "larkhill"
+name = "Larkhill apartment"
+type = "place"
+circles = ["personal", "finance"]
+sensitivity = "private"
+summary = "Alex's current two-bedroom flat in Larkhill, since October 2026. Spare room doubles as a studio."
+
+[[entities]]
+key = "saltmarsh"
+name = "Saltmarsh Cafe"
+type = "place"
+circles = ["friends", "personal"]
+sensitivity = "public"
+summary = "Cafe near the harbor. The usual Sunday brunch spot."
+
+[[entities]]
+key = "brightwater"
+name = "Brightwater Trail"
+type = "place"
+circles = ["hobbies", "health"]
+sensitivity = "public"
+summary = "Running path along the Port Velmar seawall, 8 km end to end."
+
+[[entities]]
+key = "granite"
+name = "Granite Hollow Climbing Club"
+type = "org"
+circles = ["hobbies", "friends"]
+sensitivity = "private"
+summary = "Bouldering gym and club. Alex climbs there on Tuesdays and Thursdays."
+
+[[entities]]
+key = "margins"
+name = "Margins Book Club"
+type = "org"
+circles = ["hobbies", "friends"]
+sensitivity = "private"
+summary = "Monthly book club hosted by Ines Varga, first Wednesday of the month."
+
+[[entities]]
+key = "running"
+name = "Running"
+type = "activity"
+circles = ["hobbies", "health"]
+sensitivity = "private"
+summary = "Alex's main endurance sport, three runs a week."
+
+[[entities]]
+key = "half_marathon"
+name = "Port Velmar Half Marathon"
+type = "activity"
+circles = ["hobbies", "health"]
+sensitivity = "private"
+summary = "Annual race along the harbor, held in April."
+
+[[entities]]
+key = "photography"
+name = "Film photography"
+type = "activity"
+circles = ["hobbies"]
+sensitivity = "private"
+summary = "Alex shoots 35mm film on weekend walks and develops black and white at home."
+
+[[entities]]
+key = "dr_moreau"
+name = "Dr. Aline Moreau"
+type = "person"
+circles = ["health"]
+sensitivity = "sensitive"
+summary = "Alex's general practitioner at the Larkhill health center."
+
+[[entities]]
+key = "tomas"
+name = "Tomas Ibarra"
+type = "person"
+circles = ["health"]
+sensitivity = "sensitive"
+summary = "Sports physiotherapist treating Alex's knee."
+
+[[entities]]
+key = "hannah"
+name = "Hannah Quill"
+type = "person"
+circles = ["health"]
+sensitivity = "sensitive"
+summary = "Therapist Alex sees every two weeks."
+
+[[entities]]
+key = "coastline"
+name = "Coastline Credit Union"
+type = "org"
+circles = ["finance"]
+sensitivity = "sensitive"
+summary = "Alex's bank for checking and savings."
+
+[[entities]]
+key = "emergency_fund"
+name = "Emergency fund"
+type = "project"
+circles = ["finance"]
+sensitivity = "sensitive"
+summary = "Savings goal: six months of expenses."
+
+[[entities]]
+key = "design_systems"
+name = "Design systems"
+type = "skill"
+circles = ["pro", "identity"]
+sensitivity = "public"
+summary = "Core skill: tokens, component APIs, documentation and adoption."
+
+[[entities]]
+key = "accessibility"
+name = "Accessible design"
+type = "skill"
+circles = ["pro", "identity"]
+sensitivity = "public"
+summary = "Accessibility audits, inclusive patterns, screen reader testing."
+
+[[entities]]
+key = "job_change"
+name = "Joined Kestrelworks"
+type = "life_event"
+circles = ["pro", "identity"]
+sensitivity = "private"
+summary = "Career move from agency work to a product company, September 2026."
+
+[[entities]]
+key = "move"
+name = "Moved to Larkhill"
+type = "life_event"
+circles = ["personal", "family"]
+sensitivity = "private"
+summary = "Moved from Old Quay to Larkhill on 12 October 2026."
+
+# ----------------------------------------------------------------------------
+# Relations
+# ----------------------------------------------------------------------------
+
+[[relations]]
+from = "alex"
+to = "kestrelworks"
+type = "works_at"
+context = "Lead Product Designer since 7 September 2026."
+circles = ["pro"]
+valid_from = "2026-09-07"
+
+[[relations]]
+from = "alex"
+to = "fennick"
+type = "worked_at"
+context = "Senior Product Designer, March 2022 to August 2026."
+circles = ["pro"]
+valid_from = "2022-03-01"
+
+[[relations]]
+from = "alex"
+to = "ballast"
+type = "leads"
+context = "Owns the Ballast roadmap and component reviews."
+circles = ["pro"]
+valid_from = "2026-09-21"
+
+[[relations]]
+from = "alex"
+to = "tidepath"
+type = "designs"
+context = "Lead designer for Tidepath v3."
+circles = ["pro"]
+valid_from = "2026-09-07"
+
+[[relations]]
+from = "alex"
+to = "lantern"
+type = "designed"
+context = "Lead designer at Fennick Digital, 2024 to 2025."
+circles = ["pro"]
+valid_from = "2024-02-01"
+
+[[relations]]
+from = "lantern"
+to = "velmar_library"
+type = "built_for"
+circles = ["pro"]
+valid_from = "2024-02-01"
+
+[[relations]]
+from = "fennick"
+to = "velmar_library"
+type = "client_of"
+context = "Fennick Digital's longest-running public sector client."
+circles = ["pro"]
+valid_from = "2023-01-01"
+
+[[relations]]
+from = "priya"
+to = "alex"
+type = "manages"
+context = "Weekly 1:1 on Mondays at 10:00."
+circles = ["pro"]
+valid_from = "2026-09-07"
+
+[[relations]]
+from = "priya"
+to = "kestrelworks"
+type = "works_at"
+context = "Head of Product."
+circles = ["pro"]
+valid_from = "2024-05-01"
+
+[[relations]]
+from = "jonah"
+to = "kestrelworks"
+type = "works_at"
+context = "Senior mobile engineer on Tidepath."
+circles = ["pro"]
+valid_from = "2025-01-15"
+
+[[relations]]
+from = "jonah"
+to = "alex"
+type = "climbs_with"
+context = "Tuesday and Thursday bouldering sessions. They met at the gym before working together."
+circles = ["hobbies", "friends"]
+valid_from = "2024-06-01"
+
+[[relations]]
+from = "jonah"
+to = "granite"
+type = "member_of"
+circles = ["hobbies"]
+valid_from = "2023-09-01"
+
+[[relations]]
+from = "theo"
+to = "kestrelworks"
+type = "works_at"
+context = "UX researcher."
+circles = ["pro"]
+valid_from = "2025-03-01"
+
+[[relations]]
+from = "theo"
+to = "alex"
+type = "collaborates_with"
+context = "Pairs on Tidepath rider interviews and usability tests."
+circles = ["pro"]
+valid_from = "2026-09-10"
+
+[[relations]]
+from = "samira"
+to = "kestrelworks"
+type = "founded"
+context = "Co-founder and CEO."
+circles = ["pro"]
+valid_from = "2023-02-01"
+
+[[relations]]
+from = "kestrelworks"
+to = "tidepath"
+type = "builds"
+circles = ["pro"]
+valid_from = "2023-06-01"
+
+[[relations]]
+from = "kestrelworks"
+to = "ballast"
+type = "owns"
+circles = ["pro"]
+valid_from = "2025-04-01"
+
+[[relations]]
+from = "tidepath"
+to = "transit_authority"
+type = "data_partner"
+context = "Real-time ferry and tram feeds."
+circles = ["pro"]
+valid_from = "2024-01-01"
+
+[[relations]]
+from = "mira"
+to = "alex"
+type = "mentors"
+context = "Monthly coffee. Former manager at Fennick Digital."
+circles = ["pro", "contacts"]
+valid_from = "2022-03-01"
+
+[[relations]]
+from = "mira"
+to = "fennick"
+type = "works_at"
+context = "Design director."
+circles = ["pro"]
+valid_from = "2019-01-01"
+
+[[relations]]
+from = "felix"
+to = "alex"
+type = "recruited"
+context = "Introduced Alex to Kestrelworks in June 2026."
+circles = ["contacts", "pro"]
+valid_from = "2026-06-10"
+
+[[relations]]
+from = "felix"
+to = "harrow"
+type = "works_at"
+circles = ["contacts"]
+valid_from = "2021-01-01"
+
+[[relations]]
+from = "dana"
+to = "tidepath"
+type = "illustrated"
+context = "Freelance contract for the v3 onboarding illustrations."
+circles = ["pro"]
+valid_from = "2026-10-01"
+
+[[relations]]
+from = "dana"
+to = "alex"
+type = "friend_of"
+context = "Friends since art school."
+circles = ["friends"]
+valid_from = "2012-09-01"
+
+[[relations]]
+from = "lena"
+to = "alex"
+type = "best_friend_of"
+context = "University flatmates, best friends ever since."
+circles = ["friends"]
+valid_from = "2013-09-01"
+
+[[relations]]
+from = "lena"
+to = "alex"
+type = "runs_with"
+context = "Saturday long runs on the Brightwater Trail."
+circles = ["friends", "hobbies"]
+valid_from = "2025-03-01"
+
+[[relations]]
+from = "ruben"
+to = "lena"
+type = "partner_of"
+circles = ["friends"]
+valid_from = "2020-05-01"
+
+[[relations]]
+from = "ruben"
+to = "saltmarsh"
+type = "works_at"
+context = "Head chef."
+circles = ["friends"]
+valid_from = "2022-01-01"
+
+[[relations]]
+from = "omar"
+to = "alex"
+type = "friend_of"
+circles = ["friends", "hobbies"]
+valid_from = "2023-10-01"
+
+[[relations]]
+from = "omar"
+to = "granite"
+type = "route_setter_at"
+circles = ["hobbies"]
+valid_from = "2022-01-01"
+
+[[relations]]
+from = "ines"
+to = "alex"
+type = "friend_of"
+circles = ["friends"]
+valid_from = "2021-11-01"
+
+[[relations]]
+from = "ines"
+to = "margins"
+type = "hosts"
+circles = ["hobbies", "friends"]
+valid_from = "2021-11-01"
+
+[[relations]]
+from = "alex"
+to = "margins"
+type = "member_of"
+circles = ["hobbies"]
+valid_from = "2021-11-01"
+
+[[relations]]
+from = "alex"
+to = "granite"
+type = "member_of"
+context = "Member since 2023, climbs V4 to V5."
+circles = ["hobbies", "friends"]
+valid_from = "2023-09-01"
+
+[[relations]]
+from = "ruth"
+to = "alex"
+type = "parent_of"
+circles = ["family"]
+valid_from = "1994-04-18"
+
+[[relations]]
+from = "david"
+to = "alex"
+type = "parent_of"
+circles = ["family"]
+valid_from = "1994-04-18"
+
+[[relations]]
+from = "ruth"
+to = "david"
+type = "married_to"
+circles = ["family"]
+valid_from = "1990-06-02"
+
+[[relations]]
+from = "sam"
+to = "alex"
+type = "sibling_of"
+context = "Younger brother, very close."
+circles = ["family", "friends"]
+valid_from = "2003-02-11"
+
+[[relations]]
+from = "elsie"
+to = "alex"
+type = "grandparent_of"
+circles = ["family"]
+valid_from = "1994-04-18"
+
+[[relations]]
+from = "ruth"
+to = "eastmere"
+type = "lives_in"
+circles = ["family"]
+valid_from = "1990-01-01"
+
+[[relations]]
+from = "elsie"
+to = "eastmere"
+type = "lives_in"
+circles = ["family"]
+valid_from = "1960-01-01"
+
+[[relations]]
+from = "alex"
+to = "eastmere"
+type = "grew_up_in"
+circles = ["family", "identity"]
+valid_from = "1994-04-18"
+
+[[relations]]
+from = "alex"
+to = "old_quay"
+type = "lived_in"
+context = "2021 to October 2026."
+circles = ["personal"]
+valid_from = "2021-05-01"
+
+[[relations]]
+from = "alex"
+to = "larkhill"
+type = "lives_in"
+context = "Since 12 October 2026."
+circles = ["personal"]
+valid_from = "2026-10-12"
+
+[[relations]]
+from = "larkhill"
+to = "port_velmar"
+type = "located_in"
+circles = ["personal"]
+valid_from = "2026-10-12"
+
+[[relations]]
+from = "alex"
+to = "port_velmar"
+type = "based_in"
+circles = ["identity"]
+valid_from = "2021-05-01"
+
+[[relations]]
+from = "alex"
+to = "running"
+type = "practices"
+circles = ["hobbies", "health"]
+valid_from = "2019-01-01"
+
+[[relations]]
+from = "alex"
+to = "half_marathon"
+type = "training_for"
+context = "April 2027 edition."
+circles = ["hobbies", "health"]
+valid_from = "2026-09-20"
+
+[[relations]]
+from = "running"
+to = "brightwater"
+type = "usual_route"
+circles = ["hobbies"]
+valid_from = "2021-06-01"
+
+[[relations]]
+from = "alex"
+to = "photography"
+type = "practices"
+circles = ["hobbies"]
+valid_from = "2020-01-01"
+
+[[relations]]
+from = "dr_moreau"
+to = "alex"
+type = "doctor_of"
+circles = ["health"]
+sensitivity = "sensitive"
+valid_from = "2026-10-20"
+
+[[relations]]
+from = "dr_moreau"
+to = "tomas"
+type = "referred_to"
+context = "Referral for patellofemoral pain."
+circles = ["health"]
+sensitivity = "sensitive"
+valid_from = "2026-11-04"
+
+[[relations]]
+from = "tomas"
+to = "alex"
+type = "treats"
+context = "Weekly physio sessions on Fridays."
+circles = ["health"]
+sensitivity = "sensitive"
+valid_from = "2026-11-06"
+
+[[relations]]
+from = "hannah"
+to = "alex"
+type = "therapist_of"
+circles = ["health"]
+sensitivity = "sensitive"
+valid_from = "2026-02-01"
+
+[[relations]]
+from = "alex"
+to = "coastline"
+type = "banks_with"
+circles = ["finance"]
+sensitivity = "sensitive"
+valid_from = "2021-05-01"
+
+[[relations]]
+from = "alex"
+to = "emergency_fund"
+type = "saving_for"
+circles = ["finance"]
+sensitivity = "sensitive"
+valid_from = "2026-01-01"
+
+[[relations]]
+from = "alex"
+to = "design_systems"
+type = "skilled_in"
+circles = ["pro", "identity"]
+valid_from = "2020-01-01"
+
+[[relations]]
+from = "alex"
+to = "accessibility"
+type = "skilled_in"
+circles = ["pro", "identity"]
+valid_from = "2021-01-01"
+
+[[relations]]
+from = "accessibility"
+to = "lantern"
+type = "applied_to"
+context = "Lantern passed a full accessibility audit in 2025."
+circles = ["pro"]
+valid_from = "2025-04-01"
+
+[[relations]]
+from = "alex"
+to = "job_change"
+type = "experienced"
+circles = ["identity", "pro"]
+valid_from = "2026-09-07"
+
+[[relations]]
+from = "job_change"
+to = "kestrelworks"
+type = "involves"
+circles = ["pro"]
+valid_from = "2026-09-07"
+
+[[relations]]
+from = "move"
+to = "larkhill"
+type = "involves"
+circles = ["personal"]
+valid_from = "2026-10-12"
+
+[[relations]]
+from = "sam"
+to = "move"
+type = "helped_with"
+context = "Carried boxes all Saturday, then stayed for pizza."
+circles = ["family"]
+valid_from = "2026-10-12"
+
+[[relations]]
+from = "jonah"
+to = "move"
+type = "helped_with"
+context = "Brought the van and his climbing straps."
+circles = ["friends"]
+valid_from = "2026-10-12"
+
+[[relations]]
+from = "alex"
+to = "saltmarsh"
+type = "regular_at"
+context = "Sunday brunch with Lena and Ruben."
+circles = ["friends", "personal"]
+valid_from = "2022-01-01"
+
+[[relations]]
+from = "sam"
+to = "transit_authority"
+type = "interns_at"
+context = "Autumn planning internship, October 2026 to February 2027."
+circles = ["family", "pro"]
+valid_from = "2026-10-19"
+
+# ----------------------------------------------------------------------------
+# Episodes (journal timeline, August to November 2026)
+# ----------------------------------------------------------------------------
+
+[[episodes]]
+key = "ep_offer_call"
+date = "2026-08-03T19:30:00"
+title = "Call with Felix about the Kestrelworks role"
+content = "Felix called with the final offer from Kestrelworks: Lead Product Designer on Tidepath. Excited and a bit scared about leaving Fennick after four years. Talked it through with Lena on a walk along the seawall."
+mood = 4
+energy = 4
+tags = ["career", "decision"]
+
+[[episodes]]
+key = "ep_resignation"
+date = "2026-08-07T18:00:00"
+title = "Told Mira I am leaving Fennick"
+content = "Hardest conversation of the year. Mira was generous and said she saw it coming. We agreed to keep our monthly coffee. Two weeks of handover on the Lantern maintenance backlog."
+mood = 3
+energy = 3
+tags = ["career"]
+
+[[episodes]]
+key = "ep_eastmere_weekend"
+date = "2026-08-15T21:00:00"
+title = "Weekend in Eastmere"
+content = "Train up to Eastmere for Grandma Elsie's birthday. Dad finished the rowing boat he has been building for two years. Mum's knee is clearly bothering her more than she admits. Plum cake, harbor swim, early nights."
+mood = 5
+energy = 3
+tags = ["family", "eastmere"]
+
+[[episodes]]
+key = "ep_last_day_fennick"
+date = "2026-08-28T20:15:00"
+title = "Last day at Fennick Digital"
+content = "Farewell lunch at the agency. The team printed the old Lantern wireframes as a poster. Felt proud and sad. One week off before Kestrelworks."
+mood = 4
+energy = 2
+tags = ["career", "goodbye"]
+
+[[episodes]]
+key = "ep_first_day"
+date = "2026-09-07T19:00:00"
+title = "First day at Kestrelworks"
+content = "Onboarding with Priya, laptop setup, ferry commute for the first time. Jonah gave me the tour and introduced me to Theo. The Tidepath backlog is huge but the team is calm and kind."
+mood = 4
+energy = 4
+circle = "pro"
+tags = ["career", "kestrelworks"]
+
+[[episodes]]
+key = "ep_rider_interviews"
+date = "2026-09-16T18:30:00"
+title = "Shadowed Theo's rider interviews"
+content = "Five Tidepath riders at the ferry terminal. Biggest pain: transfers between tram and ferry are invisible until you are late. Night riders feel unsafe waiting at unlit stops. Strong signal for a transfer timeline view."
+mood = 4
+energy = 3
+circle = "pro"
+tags = ["research", "tidepath"]
+
+[[episodes]]
+key = "ep_long_run_goal"
+date = "2026-09-20T11:00:00"
+title = "Signed up for the half marathon"
+content = "Long run with Lena, 16 km on the Brightwater Trail, felt strong. Registered for the Port Velmar Half Marathon in April. New goal: under 1h55."
+mood = 5
+energy = 5
+circle = "hobbies"
+tags = ["running", "goal"]
+
+[[episodes]]
+key = "ep_ballast_kickoff"
+date = "2026-09-24T17:45:00"
+title = "Ballast kickoff workshop"
+content = "Ran the first Ballast workshop with engineering. Agreed on a token naming convention (category, property, variant, state) and to deprecate the three legacy button variants. Jonah volunteered to own the mobile component package."
+mood = 4
+energy = 4
+circle = "pro"
+tags = ["ballast", "design-system"]
+
+[[episodes]]
+key = "ep_flat_hunting"
+date = "2026-09-27T16:00:00"
+title = "Flat hunting in Larkhill"
+content = "Visited three flats. The second one on Linden Row has a spare room with north light, perfect for a small studio and for Sam when he comes for his internship. Applied the same evening."
+mood = 4
+energy = 3
+tags = ["home", "larkhill"]
+
+[[episodes]]
+key = "ep_tired_week"
+date = "2026-10-02T22:30:00"
+title = "Running on empty"
+content = "Third late night this week preparing the Tidepath roadmap review. Skipped climbing twice. Sleeping badly. Need to protect evenings, maybe talk to Priya about scope."
+mood = 2
+energy = 1
+tags = ["work", "energy"]
+
+[[episodes]]
+key = "ep_book_club_oct"
+date = "2026-10-07T22:00:00"
+title = "Margins Book Club: The Lighthouse Keeper's Atlas"
+content = "Ines picked a novel about mapmakers. Long debate about whether maps describe or shape cities. Good evening, home late but happy."
+mood = 4
+energy = 3
+circle = "hobbies"
+tags = ["books", "friends"]
+
+[[episodes]]
+key = "ep_moving_day"
+date = "2026-10-12T21:00:00"
+title = "Moving day"
+content = "Moved from Old Quay to Larkhill. Sam carried boxes all day, Jonah brought the van. Everything hurts. First night in the new flat, boxes everywhere, ate pizza on the floor."
+mood = 4
+energy = 1
+tags = ["home", "move"]
+
+[[episodes]]
+key = "ep_one_on_one_scope"
+date = "2026-10-14T13:00:00"
+title = "1:1 with Priya about workload"
+content = "Told Priya I was overcommitted. She agreed to move the Ballast documentation site to Q1 and block Wednesday afternoons as no-meeting focus time. Felt heard."
+mood = 4
+energy = 3
+circle = "pro"
+tags = ["work", "manager"]
+
+[[episodes]]
+key = "ep_sam_arrives"
+date = "2026-10-18T20:00:00"
+title = "Sam moves into the spare room"
+content = "Sam arrived for his internship at the Velmar Transit Authority. Funny that we both work on transit now. He cooked dinner, which is a first."
+mood = 5
+energy = 3
+circle = "family"
+tags = ["family", "sam"]
+
+[[episodes]]
+key = "ep_climbing_send"
+date = "2026-10-22T21:30:00"
+title = "Finally sent the blue overhang"
+content = "After three weeks of projecting, sent the blue V5 overhang that Omar set. Jonah filmed it. Celebrated with fries."
+mood = 5
+energy = 4
+circle = "hobbies"
+tags = ["climbing", "win"]
+
+[[episodes]]
+key = "ep_knee_pain"
+date = "2026-10-30T19:00:00"
+title = "Knee pain on the long run"
+content = "Sharp pain on the outside of the right knee at km 12. Walked home. Iced it, cancelled Saturday's run with Lena."
+mood = 2
+energy = 2
+circle = "health"
+sensitivity = "sensitive"
+tags = ["running", "injury"]
+
+[[episodes]]
+key = "ep_doctor"
+date = "2026-11-04T17:00:00"
+title = "GP visit about the knee"
+content = "Dr. Moreau thinks it is patellofemoral pain from ramping mileage too fast. No running for two weeks, referral to a physio. Relief that it is not structural."
+mood = 3
+energy = 2
+circle = "health"
+sensitivity = "sensitive"
+tags = ["health", "knee"]
+
+[[episodes]]
+key = "ep_physio_first"
+date = "2026-11-06T18:00:00"
+title = "First physio session with Tomas"
+content = "Tomas gave me hip and glute strengthening exercises, three times a week. Return to running with a walk-run plan from 20 November if pain stays under 3/10."
+mood = 3
+energy = 3
+circle = "health"
+sensitivity = "sensitive"
+tags = ["health", "physio"]
+
+[[episodes]]
+key = "ep_design_review"
+date = "2026-11-10T18:30:00"
+title = "Tidepath v3 design review"
+content = "Presented the transfer timeline concept to Samira, Priya and engineering. Samira loved the night safety mode. Action items: prototype the ferry delay states, test with low-vision riders."
+mood = 5
+energy = 4
+circle = "pro"
+tags = ["tidepath", "review"]
+
+[[episodes]]
+key = "ep_friends_dinner"
+date = "2026-11-14T23:00:00"
+title = "Housewarming dinner"
+content = "First proper dinner at Larkhill: Lena, Ruben, Ines, Omar, Dana and Jonah. Ruben cooked a fish stew. Dana brought a framed sketch of the harbor. The flat finally feels like home."
+mood = 5
+energy = 3
+tags = ["friends", "home"]
+
+[[episodes]]
+key = "ep_photo_walk"
+date = "2026-11-16T17:00:00"
+title = "Foggy photo walk at the harbor"
+content = "Shot a full roll of black and white film in the fog near the ferry terminal. Developed it in the spare room bathroom. Two frames I really like."
+mood = 4
+energy = 3
+circle = "hobbies"
+tags = ["photography"]
+
+[[episodes]]
+key = "ep_therapy"
+date = "2026-11-18T19:30:00"
+title = "Therapy reflections"
+content = "Session with Hannah about presenting to leadership. Noticed I rehearse worst cases instead of preparing the content. Practice: write the three key messages first, then stop."
+mood = 3
+energy = 3
+circle = "health"
+sensitivity = "sensitive"
+tags = ["therapy", "growth"]
+
+[[episodes]]
+key = "ep_walk_run"
+date = "2026-11-21T10:30:00"
+title = "First walk-run back"
+content = "Walk-run on the Brightwater Trail: 1 minute run, 1 minute walk, 20 minutes. No pain. Lena walked with me. Patience is the training now."
+mood = 4
+energy = 4
+circle = "hobbies"
+tags = ["running", "recovery"]
+
+[[episodes]]
+key = "ep_mum_surgery_news"
+date = "2026-11-24T21:00:00"
+title = "Mum's knee surgery is scheduled"
+content = "Mum called: her knee replacement is scheduled for 15 January in Eastmere. Planning to take a few days off to help. Sam will come too."
+mood = 3
+energy = 3
+circle = "family"
+sensitivity = "sensitive"
+tags = ["family", "health"]
+
+[[episodes]]
+key = "ep_quarter_reflection"
+date = "2026-11-29T20:00:00"
+title = "Looking back on a big autumn"
+content = "New job, new flat, Sam living here, a knee to rebuild. Energy is better since focus Wednesdays. Want to keep climbing twice a week, ship Tidepath v3 in January and run the half in April without pain."
+mood = 4
+energy = 4
+tags = ["reflection", "goals"]
+
+# ----------------------------------------------------------------------------
+# Facts: identity
+# ----------------------------------------------------------------------------
+
+[[facts]]
+key = "name"
+title = "Name and pronouns"
+content = "Alex Morgan, uses they/them pronouns, goes by Alex."
+category = "biography"
+circle = "identity"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Birthday"
+content = "Alex was born on 18 April 1994 in Eastmere."
+category = "biography"
+circle = "identity"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Hometown"
+content = "Grew up in Eastmere, a small harbor town two hours north of Port Velmar, and moved to Port Velmar in 2021."
+category = "biography"
+circle = "identity"
+entity = "eastmere"
+
+[[facts]]
+title = "Education"
+content = "Studied interaction design at the Port Velmar School of Art and Design (2012 to 2016)."
+category = "biography"
+circle = "identity"
+entity = "alex"
+
+[[facts]]
+title = "Languages"
+content = "Speaks English natively, conversational Spanish, learning Portuguese with a weekly tutor."
+category = "biography"
+circle = "identity"
+entity = "alex"
+
+[[facts]]
+title = "Communication style"
+content = "Prefers concise written updates with a clear ask at the top. Dislikes long unstructured meetings."
+category = "preference"
+circle = "identity"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Working hours"
+content = "Most focused between 8:30 and 12:00. Avoids meetings before 10:00 when possible."
+category = "preference"
+circle = "identity"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Timezone"
+content = "Lives in Port Velmar, UTC+1 in winter and UTC+2 in summer."
+category = "biography"
+circle = "identity"
+entity = "port_velmar"
+
+[[facts]]
+title = "Values"
+content = "Cares about public services that work for everyone, especially accessibility and night-time safety."
+category = "biography"
+circle = "identity"
+entity = "alex"
+
+# ----------------------------------------------------------------------------
+# Facts: pro (with a job change and a manager change superseded over time)
+# ----------------------------------------------------------------------------
+
+[[facts]]
+key = "job"
+title = "Current job"
+content = "Senior Product Designer at Fennick Digital, an agency in Port Velmar."
+category = "work"
+circle = "pro"
+entity = "fennick"
+valid_from = "2022-03-01"
+core = true
+
+[[facts]]
+supersedes = "job"
+title = "Current job"
+content = "Lead Product Designer at Kestrelworks, working on the Tidepath transit app and leading the Ballast design system."
+valid_from = "2026-09-07"
+episode = "ep_first_day"
+
+[[facts]]
+key = "manager"
+title = "Manager"
+content = "Reports to Mira Castell, design director at Fennick Digital."
+category = "work"
+circle = "pro"
+entity = "mira"
+valid_from = "2022-03-01"
+
+[[facts]]
+supersedes = "manager"
+title = "Manager"
+content = "Reports to Priya Vance, Head of Product at Kestrelworks. Weekly 1:1 on Mondays at 10:00."
+valid_from = "2026-09-07"
+
+[[facts]]
+title = "Kestrelworks company"
+content = "Kestrelworks is a 40-person urban mobility startup in Port Velmar, founded in 2023 by Samira Oduya."
+category = "work"
+circle = "pro"
+entity = "kestrelworks"
+
+[[facts]]
+title = "Tidepath product"
+content = "Tidepath plans trips across Port Velmar ferries, trams and shared bikes. About 85,000 monthly active riders."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+core = true
+
+[[facts]]
+title = "Tidepath v3 deadline"
+content = "Tidepath v3 is due to ship on 26 January 2027. Design freeze is 18 December 2026."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-11-10"
+core = true
+
+[[facts]]
+title = "Tidepath v3 key feature"
+content = "Main v3 feature is the transfer timeline: shows tram and ferry connections and live delays as one vertical timeline."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-11-10"
+episode = "ep_design_review"
+
+[[facts]]
+title = "Tidepath night safety mode"
+content = "Night safety mode highlights lit, staffed stops after 22:00 and lets riders share their trip with a friend."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-11-10"
+
+[[facts]]
+title = "Tidepath research insight"
+content = "Rider interviews showed transfers between tram and ferry are invisible until riders are already late."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-09-16"
+episode = "ep_rider_interviews"
+
+[[facts]]
+title = "Tidepath open action items"
+content = "Prototype ferry delay states and run a usability test with low-vision riders before design freeze."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-11-10"
+
+[[facts]]
+title = "Tidepath data partner"
+content = "Real-time ferry and tram data comes from the Velmar Transit Authority open feed, refreshed every 30 seconds."
+category = "project"
+circle = "pro"
+entity = "transit_authority"
+
+[[facts]]
+title = "Ballast token naming"
+content = "Ballast tokens follow category-property-variant-state, for example color-background-surface-hover."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-09-24"
+episode = "ep_ballast_kickoff"
+core = true
+
+[[facts]]
+title = "Ballast deprecations"
+content = "The three legacy button variants (ghost-alt, pill, tertiary-dark) are deprecated and removed in Ballast 2.0."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-09-24"
+
+[[facts]]
+title = "Ballast spacing scale"
+content = "Ballast spacing uses a 4 px base scale: 4, 8, 12, 16, 24, 32, 48."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-10-05"
+
+[[facts]]
+title = "Ballast mobile package owner"
+content = "Jonah Reyes owns the Ballast mobile component package."
+category = "project"
+circle = "pro"
+entity = "jonah"
+valid_from = "2026-09-24"
+
+[[facts]]
+title = "Ballast docs site"
+content = "The Ballast documentation site moved to Q1 2027 to reduce Alex's Q4 workload."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-10-14"
+episode = "ep_one_on_one_scope"
+
+[[facts]]
+title = "Focus time"
+content = "Wednesday afternoons are blocked as no-meeting focus time, agreed with Priya."
+category = "routine"
+circle = "pro"
+entity = "priya"
+valid_from = "2026-10-14"
+core = true
+
+[[facts]]
+title = "Priya's working style"
+content = "Priya prefers decisions backed by research data and short written proposals sent before meetings."
+category = "relationship"
+circle = "pro"
+entity = "priya"
+
+[[facts]]
+title = "Samira's priorities"
+content = "Samira's top priority for 2027 is rider trust: reliability of live data and night safety."
+category = "work"
+circle = "pro"
+entity = "samira"
+valid_from = "2026-11-10"
+
+[[facts]]
+title = "Theo's research cadence"
+content = "Theo runs rider interviews every second Tuesday at the ferry terminal. Alex joins when possible."
+category = "routine"
+circle = "pro"
+entity = "theo"
+
+[[facts]]
+title = "Jonah at work"
+content = "Jonah is the senior mobile engineer on Tidepath and the best person to ask about animation performance."
+category = "relationship"
+circle = "pro"
+entity = "jonah"
+
+[[facts]]
+title = "Dana's contract"
+content = "Dana Whitlock is contracted for 12 onboarding illustrations for Tidepath v3, delivery by 4 December 2026."
+category = "project"
+circle = "pro"
+entity = "dana"
+valid_from = "2026-10-01"
+
+[[facts]]
+title = "Lantern outcome"
+content = "Lantern Library App shipped in 2025, reached 4.7 stars and passed a full accessibility audit."
+category = "project"
+circle = "pro"
+entity = "lantern"
+
+[[facts]]
+title = "Portfolio case studies"
+content = "Portfolio highlights: Lantern Library App (accessibility), Tidepath transfer timeline (in progress)."
+category = "work"
+circle = "pro"
+entity = "alex"
+
+[[facts]]
+title = "Design tooling"
+content = "Works in a shared vector design tool with a Ballast component library and prototypes complex flows in code."
+category = "skill"
+circle = "pro"
+entity = "design_systems"
+
+[[facts]]
+title = "Accessibility practice"
+content = "Tests every key flow with a screen reader and at 200 percent text size before handoff."
+category = "skill"
+circle = "pro"
+entity = "accessibility"
+
+[[facts]]
+title = "Career goal"
+content = "Wants to grow into a design manager role within two years while staying hands-on with systems work."
+category = "goal"
+circle = "pro"
+entity = "alex"
+
+[[facts]]
+title = "Conference talk"
+content = "Submitted a talk about the Ballast token migration to the Harborlight Design Conference, March 2027."
+category = "goal"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-11-20"
+
+[[facts]]
+title = "Team rituals"
+content = "Kestrelworks design critique every Thursday at 14:00, demo day on the last Friday of the month."
+category = "routine"
+circle = "pro"
+entity = "kestrelworks"
+
+[[facts]]
+title = "Work laptop rule"
+content = "Keeps work and personal accounts strictly separated. Work laptop stays at the office on weekends."
+category = "preference"
+circle = "pro"
+entity = "alex"
+
+[[facts]]
+title = "Mentoring"
+content = "Meets Mira Castell for a monthly mentoring coffee, usually the first Friday of the month."
+category = "relationship"
+circle = "pro"
+entity = "mira"
+
+[[facts]]
+title = "Fennick handover"
+content = "Handed over the Lantern maintenance backlog to Fennick designer Kai Duval in August 2026."
+category = "work"
+circle = "pro"
+entity = "lantern"
+valid_from = "2026-08-20"
+
+[[facts]]
+title = "Kestrelworks funding"
+content = "Kestrelworks expects to close its Series A in early 2027."
+category = "work"
+circle = "pro"
+entity = "kestrelworks"
+valid_from = "2026-11-01"
+
+[[facts]]
+title = "Counter-offer thoughts"
+content = "Alex privately decided to look at outside offers only if the Series A slips past June 2027. Not shared with anyone at work."
+category = "work"
+circle = "pro"
+sensitivity = "secret"
+entity = "kestrelworks"
+valid_from = "2026-11-25"
+
+[[facts]]
+key = "commute"
+title = "Commute"
+content = "Walks 10 minutes from the Old Quay flat to the Fennick Digital office."
+category = "routine"
+circle = "pro"
+valid_from = "2022-03-01"
+
+[[facts]]
+supersedes = "commute"
+title = "Commute"
+content = "Takes the 8:10 ferry from Old Quay to the Kestrelworks office, 20 minutes."
+valid_from = "2026-09-07"
+
+[[facts]]
+supersedes = "commute"
+title = "Commute"
+content = "Cycles 15 minutes from Larkhill to the Kestrelworks office, ferry on rainy days."
+valid_from = "2026-10-12"
+
+# ----------------------------------------------------------------------------
+# Facts: contacts
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Felix Arden"
+content = "Felix Arden, recruiter at Harrow Talent, introduced Alex to Kestrelworks. Good contact for design hiring."
+category = "relationship"
+circle = "contacts"
+entity = "felix"
+
+[[facts]]
+title = "Harrow Talent"
+content = "Harrow Talent is a small recruiting firm focused on design and research roles."
+category = "work"
+circle = "contacts"
+entity = "harrow"
+
+[[facts]]
+title = "Mira Castell contact"
+content = "Mira Castell is the best reference for Alex's agency years and is open to referrals."
+category = "relationship"
+circle = "contacts"
+entity = "mira"
+
+[[facts]]
+title = "Kai Duval"
+content = "Kai Duval took over Lantern maintenance at Fennick Digital. Friendly, asks good questions."
+category = "relationship"
+circle = "contacts"
+
+[[facts]]
+title = "Library network contact"
+content = "Main contact at the Port Velmar Library Network is the digital services lead, Bea Lindgren."
+category = "relationship"
+circle = "contacts"
+entity = "velmar_library"
+
+[[facts]]
+title = "Portuguese tutor"
+content = "Weekly Portuguese lesson with tutor Rafael on Monday evenings, online."
+category = "routine"
+circle = "contacts"
+
+# ----------------------------------------------------------------------------
+# Facts: personal (with a move superseding the address)
+# ----------------------------------------------------------------------------
+
+[[facts]]
+key = "home"
+title = "Home address area"
+content = "Lives in a one-bedroom flat in the Old Quay district of Port Velmar."
+category = "place"
+circle = "personal"
+entity = "old_quay"
+valid_from = "2021-05-01"
+core = true
+
+[[facts]]
+supersedes = "home"
+title = "Home address area"
+content = "Lives in a two-bedroom flat on Linden Row in Larkhill, Port Velmar, since 12 October 2026."
+valid_from = "2026-10-12"
+episode = "ep_moving_day"
+
+[[facts]]
+title = "Spare room"
+content = "The spare room at Larkhill is a small photo studio and darkroom, and Sam's bedroom during his internship."
+category = "place"
+circle = "personal"
+entity = "larkhill"
+valid_from = "2026-10-18"
+
+[[facts]]
+title = "Coffee"
+content = "Drinks an oat flat white in the morning, no caffeine after 14:00."
+category = "preference"
+circle = "personal"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Diet"
+content = "Mostly vegetarian, eats fish occasionally. Does not like coriander."
+category = "preference"
+circle = "personal"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Music"
+content = "Listens to ambient and jazz while working, loud indie rock while cleaning."
+category = "preference"
+circle = "personal"
+entity = "alex"
+
+[[facts]]
+title = "Plants"
+content = "Has eleven houseplants. The fiddle leaf fig named Gerald is the problem child."
+category = "preference"
+circle = "personal"
+entity = "larkhill"
+
+[[facts]]
+title = "Sunday routine"
+content = "Sunday brunch at Saltmarsh Cafe with Lena and Ruben, then a slow afternoon with a book."
+category = "routine"
+circle = "personal"
+entity = "saltmarsh"
+
+[[facts]]
+title = "Sleep"
+content = "Aims for 23:00 lights out and 7:00 wake up. Phone charges outside the bedroom."
+category = "habit"
+circle = "personal"
+entity = "alex"
+
+[[facts]]
+title = "Gift ideas"
+content = "Gift ideas list: film for Dana, a cast iron pan for Ruben, a lighthouse jigsaw for Grandma Elsie."
+category = "preference"
+circle = "personal"
+
+[[facts]]
+title = "Reading list"
+content = "Next books: a history of harbor cities, a novel about cartographers, a book on calm technology."
+category = "preference"
+circle = "personal"
+
+[[facts]]
+title = "Bike"
+content = "Rides a green steel commuter bike with a front basket, serviced every spring at Spoke & Tide."
+category = "preference"
+circle = "personal"
+
+[[facts]]
+title = "Weekend rule"
+content = "Keeps one weekend day per week free of plans."
+category = "habit"
+circle = "personal"
+entity = "alex"
+
+[[facts]]
+title = "Housewarming"
+content = "Hosted a housewarming dinner at Larkhill on 14 November 2026 for six friends."
+category = "biography"
+circle = "personal"
+entity = "larkhill"
+valid_from = "2026-11-14"
+episode = "ep_friends_dinner"
+
+[[facts]]
+title = "Cooking"
+content = "Signature dish is a lemon and white bean stew. Learning to make fresh pasta from Ruben."
+category = "preference"
+circle = "personal"
+entity = "ruben"
+
+[[facts]]
+title = "Holiday plan"
+content = "Wants a quiet week of hiking on the Saltcliff coast in late May 2027."
+category = "goal"
+circle = "personal"
+
+# ----------------------------------------------------------------------------
+# Facts: friends
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Lena Brook"
+content = "Lena Brook is Alex's best friend since university. Marine biologist at the Port Velmar aquarium."
+category = "relationship"
+circle = "friends"
+entity = "lena"
+core = true
+
+[[facts]]
+title = "Lena's birthday"
+content = "Lena's birthday is 3 March. She loves seaweed snacks and bad puns."
+category = "relationship"
+circle = "friends"
+entity = "lena"
+
+[[facts]]
+title = "Lena's running"
+content = "Lena runs with Alex on Saturday mornings and is pacing Alex for the half marathon."
+category = "relationship"
+circle = "friends"
+entity = "lena"
+
+[[facts]]
+title = "Ruben Holt"
+content = "Ruben Holt is Lena's partner and head chef at Saltmarsh Cafe. Cooks the best fish stew in town."
+category = "relationship"
+circle = "friends"
+entity = "ruben"
+
+[[facts]]
+title = "Jonah as a friend"
+content = "Jonah Reyes is a close friend outside work: climbing partner, helped with the move, terrible at karaoke."
+category = "relationship"
+circle = "friends"
+entity = "jonah"
+
+[[facts]]
+title = "Omar Saleh"
+content = "Omar Saleh sets boulder problems at Granite Hollow and organizes the winter climbing trip."
+category = "relationship"
+circle = "friends"
+entity = "omar"
+
+[[facts]]
+title = "Ines Varga"
+content = "Ines Varga is a translator who hosts the Margins Book Club. Sharp, warm, always late."
+category = "relationship"
+circle = "friends"
+entity = "ines"
+
+[[facts]]
+title = "Dana Whitlock"
+content = "Dana Whitlock is a friend from art school and a freelance illustrator. Gave Alex a framed harbor sketch."
+category = "relationship"
+circle = "friends"
+entity = "dana"
+
+[[facts]]
+title = "Friends group chat"
+content = "The friends group chat is called Harbor Gremlins: Lena, Ruben, Ines, Omar, Dana, Jonah and Alex."
+category = "relationship"
+circle = "friends"
+
+[[facts]]
+title = "Winter climbing trip"
+content = "Omar is organizing a climbing trip to the Greywater boulders from 20 to 22 February 2027."
+category = "goal"
+circle = "friends"
+entity = "omar"
+valid_from = "2026-11-22"
+
+[[facts]]
+title = "Dana's exhibition"
+content = "Dana's illustration exhibition opens on 12 December 2026 at the Quayside Gallery. Alex promised to come."
+category = "relationship"
+circle = "friends"
+entity = "dana"
+valid_from = "2026-11-20"
+
+[[facts]]
+title = "Ines's book pick"
+content = "Ines picked a novel about lighthouse keepers for the December book club."
+category = "relationship"
+circle = "friends"
+entity = "ines"
+valid_from = "2026-11-05"
+
+# ----------------------------------------------------------------------------
+# Facts: family
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Mum"
+content = "Ruth Morgan is Alex's mother, a retired school librarian in Eastmere. Calls every Sunday evening."
+category = "relationship"
+circle = "family"
+entity = "ruth"
+core = true
+
+[[facts]]
+title = "Dad"
+content = "David Morgan is Alex's father, a semi-retired boat carpenter in Eastmere. Just finished a wooden rowing boat."
+category = "relationship"
+circle = "family"
+entity = "david"
+
+[[facts]]
+key = "sam_where"
+title = "Sam's situation"
+content = "Sam Morgan, Alex's younger brother, studies urban planning and lives in student housing in Eastmere."
+category = "relationship"
+circle = "family"
+entity = "sam"
+valid_from = "2024-09-01"
+
+[[facts]]
+supersedes = "sam_where"
+title = "Sam's situation"
+content = "Sam Morgan is interning at the Velmar Transit Authority until February 2027 and lives in Alex's spare room."
+valid_from = "2026-10-18"
+episode = "ep_sam_arrives"
+
+[[facts]]
+title = "Grandma Elsie"
+content = "Elsie Morgan is Alex's grandmother, 88, lives in Eastmere. Her birthday is 15 August. Loves jigsaws."
+category = "relationship"
+circle = "family"
+entity = "elsie"
+
+[[facts]]
+title = "Parents' anniversary"
+content = "Ruth and David's anniversary is 2 June. 2027 will be their 37th."
+category = "relationship"
+circle = "family"
+entity = "ruth"
+
+[[facts]]
+title = "Family visits"
+content = "Visits Eastmere about once a month by train, usually on a Saturday."
+category = "routine"
+circle = "family"
+entity = "eastmere"
+
+[[facts]]
+title = "Christmas plan"
+content = "Christmas 2026 in Eastmere with the whole family. Alex brings dessert."
+category = "goal"
+circle = "family"
+entity = "eastmere"
+valid_from = "2026-11-24"
+
+[[facts]]
+title = "Mum's surgery"
+content = "Ruth Morgan's knee replacement is scheduled for 15 January 2027 in Eastmere. Alex plans to take 3 days off to help."
+category = "health"
+circle = "family"
+sensitivity = "sensitive"
+entity = "ruth"
+valid_from = "2026-11-24"
+episode = "ep_mum_surgery_news"
+
+[[facts]]
+title = "Sam confided"
+content = "Sam confided he is unsure about finishing his degree. Alex promised not to tell their parents yet."
+category = "relationship"
+circle = "family"
+sensitivity = "secret"
+entity = "sam"
+valid_from = "2026-11-08"
+
+# ----------------------------------------------------------------------------
+# Facts: hobbies (with a running goal superseded twice)
+# ----------------------------------------------------------------------------
+
+[[facts]]
+key = "running_goal"
+title = "Running goal"
+content = "Run a 10 km under 50 minutes before the end of the year."
+category = "goal"
+circle = "hobbies"
+entity = "running"
+valid_from = "2026-03-01"
+core = true
+
+[[facts]]
+supersedes = "running_goal"
+title = "Running goal"
+content = "Run the Port Velmar Half Marathon in April 2027 in under 1h55."
+valid_from = "2026-09-20"
+episode = "ep_long_run_goal"
+
+[[facts]]
+supersedes = "running_goal"
+title = "Running goal"
+content = "Run the April 2027 half marathon pain-free, around 2h05. Knee health first, no time target."
+valid_from = "2026-11-06"
+episode = "ep_physio_first"
+
+[[facts]]
+title = "Running schedule"
+content = "Runs three times a week: Tuesday easy, Thursday intervals, Saturday long run with Lena."
+category = "routine"
+circle = "hobbies"
+entity = "running"
+
+[[facts]]
+title = "Usual route"
+content = "Usual running route is the Brightwater Trail along the seawall, 8 km out and back."
+category = "routine"
+circle = "hobbies"
+entity = "brightwater"
+
+[[facts]]
+title = "Climbing schedule"
+content = "Climbs at Granite Hollow on Tuesday and Thursday evenings, usually with Jonah."
+category = "routine"
+circle = "hobbies"
+entity = "granite"
+core = true
+
+[[facts]]
+title = "Climbing grade"
+content = "Climbs V4 consistently, sent a first V5 (the blue overhang) on 22 October 2026."
+category = "skill"
+circle = "hobbies"
+entity = "granite"
+valid_from = "2026-10-22"
+episode = "ep_climbing_send"
+
+[[facts]]
+title = "Film camera"
+content = "Shoots a 1970s 35mm rangefinder. Favorite film is a 400 speed black and white stock."
+category = "preference"
+circle = "hobbies"
+entity = "photography"
+
+[[facts]]
+title = "Darkroom"
+content = "Develops black and white film at home in the Larkhill spare room bathroom."
+category = "skill"
+circle = "hobbies"
+entity = "photography"
+valid_from = "2026-11-16"
+
+[[facts]]
+title = "Photo project"
+content = "Long-term photo project: Port Velmar ferries at dawn, aiming for a small zine in 2027."
+category = "goal"
+circle = "hobbies"
+entity = "photography"
+
+[[facts]]
+title = "Book club"
+content = "Member of the Margins Book Club since 2021. Meets the first Wednesday of the month at Ines's flat."
+category = "routine"
+circle = "hobbies"
+entity = "margins"
+
+[[facts]]
+title = "Favorite genres"
+content = "Likes literary fiction about places and maps, and nonfiction about cities and design."
+category = "preference"
+circle = "hobbies"
+entity = "margins"
+
+[[facts]]
+title = "Swimming"
+content = "Swims in the Eastmere harbor every summer visit, never in winter."
+category = "preference"
+circle = "hobbies"
+entity = "eastmere"
+
+# ----------------------------------------------------------------------------
+# Facts: health (sensitive, HITL gated)
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Knee diagnosis"
+content = "Right knee patellofemoral pain diagnosed by Dr. Moreau on 4 November 2026, caused by increasing mileage too fast."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "dr_moreau"
+valid_from = "2026-11-04"
+episode = "ep_doctor"
+
+[[facts]]
+title = "Physio plan"
+content = "Physio with Tomas Ibarra every Friday at 17:30. Hip and glute exercises three times a week."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "tomas"
+valid_from = "2026-11-06"
+episode = "ep_physio_first"
+
+[[facts]]
+title = "Return to running"
+content = "Walk-run plan since 21 November 2026. Increase only if knee pain stays under 3 out of 10 the next morning."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "running"
+valid_from = "2026-11-21"
+episode = "ep_walk_run"
+
+[[facts]]
+title = "Therapy"
+content = "Sees Hannah Quill every second Thursday at 18:30. Current focus: anxiety before presenting to leadership."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "hannah"
+valid_from = "2026-02-01"
+
+[[facts]]
+title = "Presentation technique"
+content = "Before big presentations: write the three key messages first, then stop rehearsing worst cases."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "hannah"
+valid_from = "2026-11-18"
+episode = "ep_therapy"
+
+[[facts]]
+title = "Allergy"
+content = "Mild allergy to penicillin (rash). Mention it at any new doctor."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "alex"
+core = true
+
+[[facts]]
+title = "Sleep and energy"
+content = "Energy drops sharply after more than two late work nights in a row. Best recovery: climbing and an early night."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "alex"
+valid_from = "2026-10-02"
+episode = "ep_tired_week"
+
+[[facts]]
+title = "GP"
+content = "General practitioner is Dr. Aline Moreau at the Larkhill health center since October 2026."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "dr_moreau"
+valid_from = "2026-10-20"
+
+[[facts]]
+title = "Blood donation"
+content = "Donates blood twice a year, next eligible date is 15 January 2027."
+category = "health"
+circle = "health"
+sensitivity = "private"
+entity = "alex"
+
+[[facts]]
+title = "Vitamin D"
+content = "Takes vitamin D from October to March on the GP's advice."
+category = "health"
+circle = "health"
+sensitivity = "sensitive"
+entity = "dr_moreau"
+
+# ----------------------------------------------------------------------------
+# Facts: finance (sensitive / secret, never visible to a work agent)
+# ----------------------------------------------------------------------------
+
+[[facts]]
+key = "salary"
+title = "Salary"
+content = "Salary at Fennick Digital: 58,000 velmar crowns per year."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "fennick"
+valid_from = "2024-03-01"
+
+[[facts]]
+supersedes = "salary"
+title = "Salary"
+content = "Salary at Kestrelworks: 71,000 velmar crowns per year plus 0.08 percent stock options vesting over four years."
+valid_from = "2026-09-07"
+
+[[facts]]
+key = "rent"
+title = "Rent"
+content = "Rent for the Old Quay flat: 1,150 crowns per month."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "old_quay"
+valid_from = "2021-05-01"
+
+[[facts]]
+supersedes = "rent"
+title = "Rent"
+content = "Rent for the Larkhill flat: 1,520 crowns per month. Sam contributes 400 crowns during his internship."
+valid_from = "2026-10-12"
+
+[[facts]]
+title = "Bank"
+content = "Main checking and savings accounts are at Coastline Credit Union."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "coastline"
+
+[[facts]]
+title = "Emergency fund progress"
+content = "Emergency fund at 4 of 6 months of expenses. Target: full by June 2027."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "emergency_fund"
+valid_from = "2026-11-01"
+
+[[facts]]
+title = "Monthly budget"
+content = "Budget rule: 50 percent needs, 30 percent wants, 20 percent savings, reviewed on the first Sunday of the month."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "alex"
+
+[[facts]]
+title = "Recovery codes"
+content = "Bank account recovery codes are printed and kept in the fireproof box in the Larkhill wardrobe."
+category = "finance"
+circle = "finance"
+sensitivity = "secret"
+entity = "coastline"
+
+[[facts]]
+title = "Moving costs"
+content = "The move to Larkhill cost about 900 crowns including the deposit top-up and van fuel."
+category = "finance"
+circle = "finance"
+sensitivity = "private"
+entity = "move"
+valid_from = "2026-10-12"
+
+[[facts]]
+title = "Subscriptions"
+content = "Subscriptions: music streaming, cloud photo backup, climbing gym membership (65 crowns per month)."
+category = "finance"
+circle = "finance"
+sensitivity = "private"
+entity = "granite"
+
+# ----------------------------------------------------------------------------
+# Facts: more everyday details across circles
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Tidepath success metric"
+content = "Tidepath v3 success metric: fewer missed transfers, measured as trips with a connection under 2 minutes late."
+category = "project"
+circle = "pro"
+entity = "tidepath"
+valid_from = "2026-11-12"
+
+[[facts]]
+title = "Low-vision usability test"
+content = "Low-vision usability test for Tidepath v3 booked with Theo on 3 December 2026, six participants."
+category = "project"
+circle = "pro"
+entity = "theo"
+valid_from = "2026-11-20"
+
+[[facts]]
+title = "Ballast adoption"
+content = "Ballast 1.4 is used by 3 of the 4 Kestrelworks product squads. The ops dashboard is the last one to migrate."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-11-15"
+
+[[facts]]
+title = "Ballast dark mode"
+content = "Ballast dark mode tokens are planned for Ballast 2.0, after the Tidepath v3 launch."
+category = "project"
+circle = "pro"
+entity = "ballast"
+valid_from = "2026-11-15"
+
+[[facts]]
+title = "Design critique format"
+content = "Alex runs critiques with a fixed format: context, what feedback is wanted, silent notes, then discussion."
+category = "skill"
+circle = "pro"
+entity = "kestrelworks"
+
+[[facts]]
+title = "Hiring"
+content = "Kestrelworks is hiring a second product designer in Q1 2027. Alex is on the interview panel."
+category = "work"
+circle = "pro"
+entity = "priya"
+valid_from = "2026-11-18"
+
+[[facts]]
+title = "Priya's feedback"
+content = "Priya's feedback at the October check-in: strong systems thinking, should share work earlier and rougher."
+category = "work"
+circle = "pro"
+entity = "priya"
+valid_from = "2026-10-28"
+
+[[facts]]
+title = "Theo's interview notes"
+content = "Theo's rider interview notes live in the shared research repository under Tidepath, tagged by route."
+category = "project"
+circle = "pro"
+entity = "theo"
+
+[[facts]]
+title = "Omar's recommendation"
+content = "Omar recommends training on the board twice a week to break into V6 by spring."
+category = "relationship"
+circle = "hobbies"
+entity = "omar"
+valid_from = "2026-11-01"
+
+[[facts]]
+title = "Climbing shoes"
+content = "Climbing shoes need resoling before the February trip."
+category = "goal"
+circle = "hobbies"
+entity = "granite"
+valid_from = "2026-11-22"
+
+[[facts]]
+title = "Lena and Ruben's news"
+content = "Lena and Ruben are planning to get married in September 2027 on the Saltcliff coast. Alex will be a witness."
+category = "relationship"
+circle = "friends"
+entity = "lena"
+valid_from = "2026-11-14"
+
+[[facts]]
+title = "Dana's studio"
+content = "Dana shares a studio in the Old Quay arts building and is looking for a darkroom partner."
+category = "relationship"
+circle = "friends"
+entity = "dana"
+
+[[facts]]
+title = "Sam's internship project"
+content = "Sam's internship project at the Velmar Transit Authority is mapping night bus demand."
+category = "relationship"
+circle = "family"
+entity = "sam"
+valid_from = "2026-10-25"
+
+[[facts]]
+title = "Dad's next boat"
+content = "David wants help designing the name lettering for his next boat, the Elsie."
+category = "relationship"
+circle = "family"
+entity = "david"
+valid_from = "2026-08-15"
+
+[[facts]]
+title = "Larkhill neighborhood"
+content = "Larkhill has a Saturday farmers market two streets away and a quiet park on the hill."
+category = "place"
+circle = "personal"
+entity = "larkhill"
+valid_from = "2026-10-12"
+
+[[facts]]
+title = "Tax filing"
+content = "Annual tax filing is due on 30 April. Keeps receipts in one folder per year."
+category = "finance"
+circle = "finance"
+sensitivity = "private"
+entity = "alex"
+
+[[facts]]
+title = "Savings goal for the trip"
+content = "Saving 60 crowns a month for the May 2027 hiking week."
+category = "finance"
+circle = "finance"
+sensitivity = "sensitive"
+entity = "emergency_fund"
+valid_from = "2026-11-01"
+
+# ----------------------------------------------------------------------------
+# Facts: journal-derived insights
+# ----------------------------------------------------------------------------
+
+[[facts]]
+title = "Energy pattern"
+content = "Journal pattern: mood and energy dip after weeks with more than two late work nights, and recover after climbing."
+category = "insight"
+circle = "journal"
+valid_from = "2026-11-29"
+episode = "ep_quarter_reflection"
+
+[[facts]]
+title = "Autumn 2026 summary"
+content = "Autumn 2026: new job at Kestrelworks, moved to Larkhill, Sam moved in, knee injury and recovery."
+category = "insight"
+circle = "journal"
+valid_from = "2026-11-29"
+episode = "ep_quarter_reflection"
+
+[[facts]]
+title = "What helps"
+content = "What reliably helps: Wednesday focus time, Saturday runs with Lena, Sunday brunch, one free weekend day."
+category = "insight"
+circle = "journal"
+valid_from = "2026-11-29"
+
+[[facts]]
+title = "Gratitude theme"
+content = "Recurring gratitude in the journal: friends showing up for the move and the housewarming."
+category = "insight"
+circle = "journal"
+valid_from = "2026-11-14"
+
+# ----------------------------------------------------------------------------
+# Simulated agent activity for the Agent Audit Log view
+# ----------------------------------------------------------------------------
+
+[[audit]]
+timestamp = "2026-11-23T09:02:11+00:00"
+agent = "claude-code"
+profile = "work"
+action = "get_core_memory"
+target_type = "core"
+circle = "scoped"
+sensitivity = "private"
+summary = "Loaded 30 core facts, 5 recent episodes (pro, identity, contacts only)"
+
+[[audit]]
+timestamp = "2026-11-23T09:04:40+00:00"
+agent = "claude-code"
+profile = "work"
+action = "search"
+target_type = "query"
+circle = "scoped"
+sensitivity = "private"
+summary = "q='Ballast token naming convention' -> 4 hits"
+
+[[audit]]
+timestamp = "2026-11-23T10:15:03+00:00"
+agent = "codex"
+profile = "work"
+action = "search"
+target_type = "query"
+circle = "scoped"
+sensitivity = "private"
+summary = "q='Tidepath transfer timeline delay states' -> 6 hits"
+
+[[audit]]
+timestamp = "2026-11-23T10:21:47+00:00"
+agent = "codex"
+profile = "work"
+action = "add_fact"
+target_type = "fact"
+circle = "pro"
+sensitivity = "private"
+summary = "Ballast spacing uses a 4 px base scale"
+
+[[audit]]
+timestamp = "2026-11-24T08:58:30+00:00"
+agent = "claude-code"
+profile = "work"
+action = "search"
+target_type = "query"
+circle = "scoped"
+sensitivity = "private"
+summary = "q='rent salary budget' -> 0 hits (finance is outside the work profile)"
+
+[[audit]]
+timestamp = "2026-11-24T19:40:12+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "get_core_memory"
+target_type = "core"
+circle = "scoped"
+sensitivity = "private"
+summary = "Loaded 40 core facts, 5 recent episodes"
+
+[[audit]]
+timestamp = "2026-11-24T19:42:55+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "search_sensitive"
+target_type = "query"
+circle = "health"
+sensitivity = "sensitive"
+approved_hitl = true
+summary = "HITL approved: q='knee physio exercises' -> 4 hits"
+
+[[audit]]
+timestamp = "2026-11-25T21:10:08+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "search_sensitive"
+target_type = "query"
+circle = "health"
+sensitivity = "sensitive"
+approved_hitl = false
+hitl = "denied"
+summary = "HITL DENIED by user: q='therapy session notes' (health/sensitive). Nothing returned."
+
+[[audit]]
+timestamp = "2026-11-26T11:30:19+00:00"
+agent = "codex"
+profile = "work"
+action = "get_entity_context"
+target_type = "entity"
+circle = "pro"
+sensitivity = "private"
+summary = "Inspected entity 'Priya Vance' (3 facts, 2 relations)"
+
+[[audit]]
+timestamp = "2026-11-27T14:05:51+00:00"
+agent = "claude-code"
+profile = "personal"
+action = "supersede_fact"
+target_type = "fact"
+circle = "hobbies"
+sensitivity = "private"
+summary = "Running goal updated after the knee diagnosis (old fact kept as history)"
+
+[[audit]]
+timestamp = "2026-11-28T16:44:02+00:00"
+agent = "claude-code"
+profile = "personal"
+action = "get_entity_context"
+target_type = "entity"
+circle = "health"
+sensitivity = "sensitive"
+approved_hitl = false
+hitl = "denied"
+summary = "HITL DENIED by user: inspect entity 'Hannah Quill' (health/sensitive)"
+
+[[audit]]
+timestamp = "2026-11-29T20:12:36+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "log_episode"
+target_type = "episode"
+circle = "journal"
+sensitivity = "private"
+summary = "Looking back on a big autumn"
+
+[[audit]]
+timestamp = "2026-11-24T12:30:44+00:00"
+agent = "codex"
+profile = "work"
+action = "search"
+target_type = "query"
+circle = "scoped"
+sensitivity = "private"
+summary = "q='Kestrelworks onboarding checklist' -> 3 hits"
+
+[[audit]]
+timestamp = "2026-11-25T08:15:02+00:00"
+agent = "agy"
+profile = "personal"
+action = "get_core_memory"
+target_type = "core"
+circle = "scoped"
+sensitivity = "private"
+summary = "Loaded 40 core facts, 5 recent episodes"
+
+[[audit]]
+timestamp = "2026-11-25T08:17:29+00:00"
+agent = "agy"
+profile = "personal"
+action = "search_sensitive"
+target_type = "query"
+circle = "finance"
+sensitivity = "sensitive"
+approved_hitl = true
+summary = "HITL approved: q='Coastline Credit Union emergency fund' -> 2 hits"
+
+[[audit]]
+timestamp = "2026-11-26T18:02:15+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "add_fact"
+target_type = "fact"
+circle = "hobbies"
+sensitivity = "private"
+summary = "Booked a film photography walk along the seawall"
+
+[[audit]]
+timestamp = "2026-11-27T09:40:51+00:00"
+agent = "agy"
+profile = "personal"
+action = "search_sensitive"
+target_type = "query"
+circle = "finance"
+sensitivity = "sensitive"
+approved_hitl = false
+hitl = "denied"
+summary = "HITL DENIED by user: q='savings account balance' (finance/sensitive). Nothing returned."
+
+[[audit]]
+timestamp = "2026-11-28T10:05:33+00:00"
+agent = "claude-code"
+profile = "work"
+action = "link_entities"
+target_type = "relation"
+circle = "pro"
+sensitivity = "private"
+summary = "Linked Theo Lindqvist -[collaborates_with]-> Jonah Reyes"
+
+[[audit]]
+timestamp = "2026-11-29T21:40:10+00:00"
+agent = "lmstudio"
+profile = "personal"
+action = "add_fact"
+target_type = "fact"
+circle = "journal"
+sensitivity = "private"
+summary = "Gratitude theme (consolidated from 3 journal entries)"
+
+[[audit]]
+timestamp = "2026-11-30T09:12:47+00:00"
+agent = "claude-code"
+profile = "personal"
+action = "get_entity_context"
+target_type = "entity"
+circle = "health"
+sensitivity = "sensitive"
+approved_hitl = true
+summary = "HITL approved: inspected entity 'Dr. Aline Moreau' (2 facts, 1 relation)"

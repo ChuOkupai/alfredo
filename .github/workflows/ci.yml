@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+        python-version: ["3.12"]
+        include:
+          - os: windows-latest
+            python-version: "3.11"
+          - os: windows-latest
+            python-version: "3.13"
+    env:
+      # Tests never touch the real OS keyring, LM Studio or native dialogs.
+      ALFREDO_DB_KEY: ci-only-test-key
+      ALFREDO_EMBEDDING_BACKEND: hash
+      ALFREDO_HITL_AUTO: deny
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Check lockfile is up to date
+        run: uv lock --check
+
+      - name: Install dependencies
+        run: uv sync --locked --extra dev
+
+      - name: CLI smoke test
+        run: |
+          uv run alfredo --version
+          uv run alfredo --help
+          uv run alfredo doctor --help
+
+      - name: Run tests
+        run: uv run --extra dev pytest -v
