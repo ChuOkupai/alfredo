@@ -370,7 +370,7 @@ def test_cli_set_writes_settings_without_secrets(tmp_path: Path, monkeypatch: py
     assert res.exit_code == 0, res.output
     data = json.loads((tmp_path / "embeddings.json").read_text())
     assert data["provider"] == "openai" and data["allow_remote"] is False
-    assert "Privacy warning" in res.output
+    assert "Privacy warning" in " ".join(res.output.split())
 
     res = runner.invoke(app, ["embeddings", "set", "--provider", "voyage", "--yes"])
     assert res.exit_code == 0, res.output

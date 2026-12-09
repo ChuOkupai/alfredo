@@ -29,6 +29,11 @@ POSIX = os.name != "nt"
 runner = CliRunner()
 
 
+def _flat(text: str) -> str:
+    """Collapse whitespace: Rich wraps long lines (temp paths) at the terminal width."""
+    return " ".join(text.split())
+
+
 @pytest.fixture()
 def fake_keyring(monkeypatch: pytest.MonkeyPatch) -> dict:
     store: dict[tuple[str, str], str] = {}
@@ -93,10 +98,10 @@ def test_reindex_fails_with_friendly_message_when_provider_unreachable(
     _unreachable_lmstudio(monkeypatch)
     res = runner.invoke(app, ["reindex", "--yes"])
     assert res.exit_code == 1
-    assert "Embedding provider unavailable" in res.output
-    assert "lms server start" in res.output
-    assert "alfredo embeddings set" in res.output
-    assert "Traceback" not in res.output
+    assert "Embedding provider unavailable" in _flat(res.output)
+    assert "lms server start" in _flat(res.output)
+    assert "alfredo embeddings set" in _flat(res.output)
+    assert "Traceback" not in _flat(res.output)
 
 
 def test_debug_flag_shows_traceback(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -104,10 +109,10 @@ def test_debug_flag_shows_traceback(env: dict, monkeypatch: pytest.MonkeyPatch) 
     _unreachable_lmstudio(monkeypatch)
     res = runner.invoke(app, ["--debug", "reindex", "--yes"])
     assert res.exit_code == 1
-    assert "Traceback" in res.output
+    assert "Traceback" in _flat(res.output)
     monkeypatch.setenv("ALFREDO_DEBUG", "1")
     res = runner.invoke(app, ["reindex", "--yes"])
-    assert "Traceback" in res.output
+    assert "Traceback" in _flat(res.output)
 
 
 def test_wrong_key_is_reported_as_wrong_key(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -115,8 +120,8 @@ def test_wrong_key_is_reported_as_wrong_key(env: dict, monkeypatch: pytest.Monke
     monkeypatch.setenv("ALFREDO_DB_KEY", "another-key-entirely")
     res = runner.invoke(app, ["status"])
     assert res.exit_code == 1
-    assert "wrong key or not an Alfredo database" in res.output
-    assert "Traceback" not in res.output
+    assert "wrong key or not an Alfredo database" in _flat(res.output)
+    assert "Traceback" not in _flat(res.output)
 
 
 def test_missing_keyring_backend_is_friendly(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -128,8 +133,8 @@ def test_missing_keyring_backend_is_friendly(env: dict, monkeypatch: pytest.Monk
     monkeypatch.setattr(keyring, "get_password", boom)
     res = runner.invoke(app, ["status"])
     assert res.exit_code == 1
-    assert "No usable OS credential store" in res.output
-    assert "alfredo key import" in res.output
+    assert "No usable OS credential store" in _flat(res.output)
+    assert "alfredo key import" in _flat(res.output)
 
 
 def test_backup_dir_oserror_is_friendly(env: dict) -> None:
@@ -138,8 +143,8 @@ def test_backup_dir_oserror_is_friendly(env: dict) -> None:
     blocker.write_text("x")
     res = runner.invoke(app, ["backup", "--cloud-dir", str(blocker / "sub")])
     assert res.exit_code == 1
-    assert "File system error" in res.output
-    assert "Traceback" not in res.output
+    assert "File system error" in _flat(res.output)
+    assert "Traceback" not in _flat(res.output)
 
 
 def test_backup_cloud_without_default_folder_explains_and_fails(
@@ -151,34 +156,34 @@ def test_backup_cloud_without_default_folder_explains_and_fails(
     _svc(env)
     res = runner.invoke(app, ["backup", "--cloud"])
     assert res.exit_code == 1
-    assert "ALFREDO_BACKUP_DIR" in res.output
-    assert "--cloud-dir" in res.output
-    assert "Local encrypted backup" in res.output
+    assert "ALFREDO_BACKUP_DIR" in _flat(res.output)
+    assert "--cloud-dir" in _flat(res.output)
+    assert "Local encrypted backup" in _flat(res.output)
 
 
 def test_init_reports_embeddings_not_ready(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
     _unreachable_lmstudio(monkeypatch)
     res = runner.invoke(app, ["init", "--no-interactive"])
     assert res.exit_code == 0, res.output
-    assert "Initialized, embeddings NOT ready" in res.output
-    assert "Alfredo initialized" not in res.output
-    assert "lms server start" in res.output
+    assert "Initialized, embeddings NOT ready" in _flat(res.output)
+    assert "Alfredo initialized" not in _flat(res.output)
+    assert "lms server start" in _flat(res.output)
 
 
 def test_init_ready_with_working_provider(env: dict) -> None:
     res = runner.invoke(app, ["init", "--no-interactive"])
     assert res.exit_code == 0, res.output
-    assert "Alfredo initialized" in res.output
+    assert "Alfredo initialized" in _flat(res.output)
 
 
 def test_deprecated_backend_env_warns_outside_test_mode(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ALFREDO_TEST_MODE")
     monkeypatch.setenv("ALFREDO_EMBEDDING_BACKEND", "lmstudio")
     res = runner.invoke(app, ["config"])
-    assert "ALFREDO_EMBEDDING_BACKEND=lmstudio is deprecated" in res.output
+    assert "ALFREDO_EMBEDDING_BACKEND=lmstudio is deprecated" in _flat(res.output)
     monkeypatch.setenv("ALFREDO_TEST_MODE", "1")
     res = runner.invoke(app, ["config"])
-    assert "is deprecated" not in res.output
+    assert "is deprecated" not in _flat(res.output)
 
 
 # ----------------------------------------------------------------------
@@ -212,8 +217,8 @@ def test_init_guided_flow(env: dict) -> None:
     ) + "\n"
     res = runner.invoke(app, ["init", "--interactive"], input=answers)
     assert res.exit_code == 0, res.output
-    assert "not a 2-letter ISO 639-1 code" in res.output
-    assert "Keep the current embedding settings" in res.output
+    assert "not a 2-letter ISO 639-1 code" in _flat(res.output)
+    assert "Keep the current embedding settings" in _flat(res.output)
     data = tomllib.loads((env["alfredo_home"] / "config.toml").read_text(encoding="utf-8"))
     assert data["user_name"] == "Alice"
     assert data["conversation_lang"] == "fr"
@@ -221,8 +226,8 @@ def test_init_guided_flow(env: dict) -> None:
     assert data["circles"] == ["pro", "family", "health"]
     assert data["default_circle"] == "family"
     assert data["remote_circles"] == ["pro"]
-    assert "unknown circle 'travel'" in res.output
-    assert "No AI client detected" in res.output
+    assert "unknown circle 'travel'" in _flat(res.output)
+    assert "No AI client detected" in _flat(res.output)
 
 
 def test_init_guided_embedding_choice_runs_set_and_test(env: dict) -> None:
@@ -230,22 +235,22 @@ def test_init_guided_embedding_choice_runs_set_and_test(env: dict) -> None:
     assert res.exit_code == 0, res.output
     saved = json.loads((env["alfredo_home"] / "embeddings.json").read_text(encoding="utf-8"))
     assert saved["provider"] == "ollama"
-    assert "Testing the embedding provider" in res.output
+    assert "Testing the embedding provider" in _flat(res.output)
 
 
 def test_init_guided_remote_provider_needs_explicit_opt_in(env: dict) -> None:
     # openai (3), keep default model, do not store the key, then decline the privacy warning.
     res = runner.invoke(app, ["init", "--interactive"], input="\n\n\n\n\n\n3\n\nn\nn\n")
     assert res.exit_code == 0, res.output
-    assert "Privacy warning" in res.output
-    assert "Remote provider declined" in res.output
+    assert "Privacy warning" in _flat(res.output)
+    assert "Remote provider declined" in _flat(res.output)
     assert not (env["alfredo_home"] / "embeddings.json").exists()
 
 
 def test_init_remote_provider_flag_requires_allow_remote(env: dict) -> None:
     res = runner.invoke(app, ["init", "--no-interactive", "--embeddings", "openai"])
     assert res.exit_code == 2
-    assert "--allow-remote" in res.output
+    assert "--allow-remote" in _flat(res.output)
     res = runner.invoke(app, ["init", "--no-interactive", "--embeddings", "cohere"])
     assert res.exit_code != 0
 
@@ -261,7 +266,7 @@ def test_init_offers_key_backup_and_detected_clients(env: dict, monkeypatch: pyt
     assert key_out.read_text(encoding="utf-8").strip() == stored
     if POSIX:
         assert stat.S_IMODE(key_out.stat().st_mode) == 0o600
-    assert "Detected clients: lmstudio" in res.output
+    assert "Detected clients: lmstudio" in _flat(res.output)
     assert not (env["home"] / ".lmstudio" / "mcp.json").exists()
 
 
@@ -274,8 +279,8 @@ def test_doctor_healthy_install_exits_zero(env: dict) -> None:
     res = runner.invoke(app, ["doctor"])
     assert res.exit_code == 0, res.output
     for name in ("sqlcipher", "master key", "database", "schema", "embeddings", "audit chain", "clients"):
-        assert name in res.output
-    assert "FAIL" not in res.output
+        assert name in _flat(res.output)
+    assert "FAIL" not in _flat(res.output)
 
 
 def test_doctor_fails_on_wrong_key(env: dict, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -283,8 +288,8 @@ def test_doctor_fails_on_wrong_key(env: dict, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("ALFREDO_DB_KEY", "not-the-right-key")
     res = runner.invoke(app, ["doctor"])
     assert res.exit_code == 1
-    assert "wrong key" in res.output
-    assert "fix:" in res.output
+    assert "wrong key" in _flat(res.output)
+    assert "fix:" in _flat(res.output)
 
 
 def test_doctor_flags_client_with_missing_uv(env: dict) -> None:
@@ -362,7 +367,7 @@ def test_key_import_validates_against_database(env: dict, monkeypatch: pytest.Mo
     ring = env["keyring"]
     res = runner.invoke(app, ["key", "import"], input="wrong-key\n")
     assert res.exit_code == 1
-    assert "does not open" in res.output
+    assert "does not open" in _flat(res.output)
     assert ring == {}
     res = runner.invoke(app, ["key", "import"], input=KEY + "\n")
     assert res.exit_code == 0, res.output
@@ -407,7 +412,7 @@ def test_export_json_and_markdown(env: dict) -> None:
     _seed(_svc(env))
     res = runner.invoke(app, ["export", "--format", "json"])
     assert res.exit_code == 0, res.output
-    assert "PLAINTEXT" in res.output
+    assert "PLAINTEXT" in _flat(res.output)
     payload = res.output[res.output.index("{"):]
     data = json.loads(payload)
     contents = {f["content"] for f in data["facts"]}
@@ -451,7 +456,7 @@ def test_restore_replaces_database_and_keeps_previous(env: dict) -> None:
     assert res.exit_code == 1
     res = runner.invoke(app, ["restore", str(backup), "--yes"])
     assert res.exit_code == 0, res.output
-    assert "Previous database saved" in res.output
+    assert "Previous database saved" in _flat(res.output)
     with _svc(env).db.session() as conn:
         contents = {r[0] for r in conn.execute("SELECT content FROM facts")}
     assert contents == {"Before backup."}
@@ -467,7 +472,7 @@ def test_restore_refuses_backup_with_wrong_key(env: dict) -> None:
     key_file.chmod(0o600)
     res = runner.invoke(app, ["restore", str(backup), "--key-file", str(key_file), "--yes"])
     assert res.exit_code == 1
-    assert "wrong key or not an Alfredo database" in res.output
+    assert "wrong key or not an Alfredo database" in _flat(res.output)
 
 
 # ----------------------------------------------------------------------
@@ -672,8 +677,8 @@ def test_restore_older_backup_migrates_on_next_open(env: dict) -> None:
     _set_user_version(backup, SCHEMA_VERSION - 1)
     res = runner.invoke(app, ["restore", str(backup), "--yes"])
     assert res.exit_code == 0, res.output
-    assert f"schema v{SCHEMA_VERSION - 1}" in res.output
-    assert "pre-migration backup" in res.output
+    assert f"schema v{SCHEMA_VERSION - 1}" in _flat(res.output)
+    assert "pre-migration backup" in _flat(res.output)
     reopened = _svc(env)
     assert reopened.schema_migration["applied"] == [SCHEMA_VERSION]
     assert reopened.schema_migration["backup"]
@@ -681,7 +686,7 @@ def test_restore_older_backup_migrates_on_next_open(env: dict) -> None:
     _set_user_version(backup, SCHEMA_VERSION + 1)
     res = runner.invoke(app, ["restore", str(backup), "--yes"])
     assert res.exit_code == 1
-    assert "newer than this Alfredo" in res.output
+    assert "newer than this Alfredo" in _flat(res.output)
 
 
 def test_newer_schema_is_refused_with_friendly_error(env: dict) -> None:
@@ -694,5 +699,5 @@ def test_newer_schema_is_refused_with_friendly_error(env: dict) -> None:
         _svc(env)
     res = runner.invoke(app, ["status"])
     assert res.exit_code == 1
-    assert "newer Alfredo" in res.output and "Upgrade Alfredo" in res.output
-    assert "Traceback" not in res.output
+    assert "newer Alfredo" in _flat(res.output) and "Upgrade Alfredo" in _flat(res.output)
+    assert "Traceback" not in _flat(res.output)

@@ -433,7 +433,7 @@ def test_provider_none_is_fts_only(cfg: AlfredoConfig, monkeypatch: pytest.Monke
     assert len(svc.search(query="sourdough", profile_name="ui")) == 2
 
     runner = CliRunner()
-    out = runner.invoke(cli.app, ["status"]).output
+    out = " ".join(runner.invoke(cli.app, ["status"]).output.split())
     assert "semantic search disabled (provider none)" in out
 
     # Switching back to a real provider adopts the empty index without a reindex.

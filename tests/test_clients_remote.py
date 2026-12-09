@@ -261,7 +261,7 @@ def test_tunnel_refuses_missing_binary(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(remote.shutil, "which", lambda name: None)
     result = CliRunner().invoke(app, ["tunnel", "--provider", "cloudflared"])
-    assert result.exit_code == 1 and "not found on PATH" in result.output
+    assert result.exit_code == 1 and "not found on PATH" in " ".join(result.output.split())
 
 
 def test_remote_profile_scope() -> None:
