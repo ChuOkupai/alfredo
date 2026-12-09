@@ -29,3 +29,6 @@ def studio_client(app: FastAPI, *, authenticate: bool = True) -> TestClient:
 @pytest.fixture(autouse=True)
 def _test_mode(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ALFREDO_TEST_MODE", "1")
+    # Rich wraps at the terminal width; CI runners report 80 columns, which splits
+    # long messages (and temp paths) across lines and breaks substring assertions.
+    monkeypatch.setenv("COLUMNS", "200")
