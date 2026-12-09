@@ -103,11 +103,10 @@ First open source release.
 - `setup-agent` never writes secrets or test switches (`ALFREDO_DB_KEY`, `ALFREDO_HITL_AUTO`,
   `ALFREDO_TEST_MODE`, the `hash` test provider) into client configs.
 
-## [0.1.0]
+## 0.1.0
 
-Initial private version: SQLCipher database with FTS5 and sqlite-vec, bi-temporal facts,
+Initial private version (not published): SQLCipher database with FTS5 and sqlite-vec, bi-temporal facts,
 multi-circle entity graph, LM Studio embeddings, FastMCP server with access profiles and
 human approval, Alfredo Studio web UI, `/alfredo-listen` and `/alfredo-dream` skills.
 
-[0.2.0]: https://github.com/ChuOkupai/alfredo/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/ChuOkupai/alfredo/releases/tag/v0.1.0
+[0.2.0]: https://github.com/ChuOkupai/alfredo/releases/tag/v0.2.0
